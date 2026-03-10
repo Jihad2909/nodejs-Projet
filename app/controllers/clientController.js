@@ -1,9 +1,7 @@
 const Client = require('../models/client');
 const mongoose = require('mongoose');
 
-// @desc    Créer un nouveau client
-// @route   POST /api/clients
-// @access  Private/Admin/Manager/Agent
+
 exports.createClient = async (req, res, next) => {
   try {
     const {
@@ -18,7 +16,6 @@ exports.createClient = async (req, res, next) => {
       notes
     } = req.body;
 
-    console.log('📝 Création de client:', { name, email, company });
 
     // Vérifier si l'email existe déjà
     const existingClient = await Client.findOne({ email });
@@ -27,17 +24,6 @@ exports.createClient = async (req, res, next) => {
         success: false,
         message: 'Un client avec cet email existe déjà'
       });
-    }
-
-    // Vérifier si le SIRET existe déjà (si fourni)
-    if (siret) {
-      const existingSiret = await Client.findOne({ siret });
-      if (existingSiret) {
-        return res.status(400).json({
-          success: false,
-          message: 'Un client avec ce numéro SIRET existe déjà'
-        });
-      }
     }
 
     // Créer le client

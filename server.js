@@ -15,6 +15,11 @@ app.use(express.urlencoded({ extended: true }));
 
 // Routes
 app.use('/api', routes);
+const swaggerDocs = require('./app/config/swagger'); // Your swagger config
+const swaggerUi = require('swagger-ui-express');
+
+// Then set up swagger
+app.use('/api-docs', swaggerUi.serve, swaggerUi.setup(swaggerDocs));
 
 // Route de base
 app.get('/', (req, res) => {
